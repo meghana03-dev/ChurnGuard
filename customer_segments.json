@@ -1,0 +1,32 @@
+{
+    "0": {
+        "name": "Mid-Term Customers | Lower-Spending",
+        "description": "Customers in this segment have an average tenure of 30.2 months and average monthly charges of $21.11. This segment has a relatively low historical churn rate.",
+        "recommendation": "Maintain service quality, encourage loyalty, and introduce relevant upgrades where appropriate.",
+        "customer_count": 1214,
+        "average_tenure": 30.22,
+        "average_monthly_charges": 21.11,
+        "average_total_charges": 657.12,
+        "churn_rate": 7.25
+    },
+    "1": {
+        "name": "Long-Term Customers | Higher-Spending",
+        "description": "Customers in this segment have an average tenure of 57.0 months and average monthly charges of $88.47. This segment has a relatively low historical churn rate.",
+        "recommendation": "Maintain service quality, encourage loyalty, and introduce relevant upgrades where appropriate.",
+        "customer_count": 1925,
+        "average_tenure": 57.01,
+        "average_monthly_charges": 88.47,
+        "average_total_charges": 5036.02,
+        "churn_rate": 15.22
+    },
+    "2": {
+        "name": "Newer Customers | Moderate-Spending",
+        "description": "Customers in this segment have an average tenure of 14.7 months and average monthly charges of $68.09. This segment has a relatively high historical churn rate.",
+        "recommendation": "Prioritize customer engagement, check service satisfaction, and consider suitable retention offers.",
+        "customer_count": 2495,
+        "average_tenure": 14.67,
+        "average_monthly_charges": 68.09,
+        "average_total_charges": 986.92,
+        "churn_rate": 44.65
+    }
+}
