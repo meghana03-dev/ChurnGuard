@@ -501,51 +501,6 @@ if submitted:
         st.error("Prediction could not be completed. Please check the model and input data.")
         st.exception(e)
 
-
-# ---------------- OVERALL STATISTICS ----------------
-
-if dataset is not None:
-    st.markdown("---")
-    st.markdown("## Overall Customer Statistics")
-
-    churned = (dataset["Churn"].astype(str).str.lower() == "yes").sum()
-    stayed = len(dataset) - churned
-    rate = churned / len(dataset) * 100 if len(dataset) else 0
-
-    c1, c2 = st.columns(2)
-    c1.metric("Customers Churned", f"{churned:,}")
-    c2.metric("Overall Churn Rate", f"{rate:.1f}%")
-
-    c1, c2 = st.columns(2)
-
-    with c1:
-        pie = px.pie(
-            names=["Stayed", "Churned"],
-            values=[stayed, churned],
-            title="Customer Churn Distribution",
-            hole=0.45,
-            color_discrete_sequence=["#087F70", "#DC5368"]
-        )
-        st.plotly_chart(pie, use_container_width=True)
-
-    with c2:
-        contract_data = dataset.groupby("Contract", observed=False)["Churn"].apply(
-            lambda x: (x.astype(str).str.lower() == "yes").mean() * 100
-        ).reset_index(name="Churn Rate")
-
-        bar = px.bar(
-            contract_data,
-            x="Contract",
-            y="Churn Rate",
-            title="Churn Rate by Contract Type",
-            text_auto=".1f",
-            color="Churn Rate",
-            color_continuous_scale=["#8ED8C0", "#155E82"]
-        )
-        bar.update_layout(coloraxis_showscale=False)
-        st.plotly_chart(bar, use_container_width=True)
-
-
 # ---------------- FOOTER ----------------
 
 st.markdown("---")
